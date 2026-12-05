@@ -19,12 +19,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = SITE["base"]
 
 def _css_version():
-    path = os.path.join(ROOT, "assets", "css", "site.css")
-    try:
-        with open(path, "rb") as f:
-            return hashlib.md5(f.read()).hexdigest()[:6]
-    except OSError:
-        return "1"
+    h = hashlib.md5()
+    for rel in (("assets", "css", "site.css"), ("assets", "js", "site.js")):
+        try:
+            with open(os.path.join(ROOT, *rel), "rb") as f:
+                h.update(f.read())
+        except OSError:
+            pass
+    return h.hexdigest()[:6]
 
 
 CSS_V = _css_version()
@@ -100,20 +102,15 @@ def header(active):
         items.append(f'<a href="{u(url)}"{cls}{aria}>{esc(label)}</a>')
     return f"""
 <header class="site-header">
-  <div class="topbar">
-    <div class="wrap topbar-inner">
-      <a class="brand" href="/">
-        <span class="brand-name">브라더부동산 데이터랩</span>
-        <span class="brand-en">DATA LAB</span>
-      </a>
-      <span class="topbar-note">전주 상권 · 부동산 실무 아카이브</span>
-    </div>
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="브라더부동산 데이터랩 홈">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-text"><span class="brand-name">브라더부동산 <b>데이터랩</b></span><span class="brand-en">JEONJU REAL ESTATE DATA LAB</span></span>
+    </a>
+    <nav class="catnav" aria-label="카테고리">
+      <div class="catnav-inner">{''.join(items)}</div>
+    </nav>
   </div>
-  <nav class="catnav" aria-label="카테고리">
-    <div class="wrap catnav-inner">
-      {''.join(items)}
-    </div>
-  </nav>
 </header>
 """
 
@@ -123,7 +120,7 @@ def footer():
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="footer-col footer-about">
-      <a class="footer-brand" href="/">브라더부동산 데이터랩</a>
+      <a class="footer-brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>브라더부동산 데이터랩</a>
       <p>전주 상권과 부동산 실무를 공개 통계와 현장 확인으로 정리합니다. 매물 소개는 네이버 블로그에서, 기준과 데이터는 이곳에서 다룹니다.</p>
     </div>
     <div class="footer-col footer-info">
@@ -199,9 +196,8 @@ def page_shell(title, description, canonical, body, active, jsonld, og_image, og
 <meta name="twitter:description" content="{esc_attr(description)}">
 <meta name="twitter:image" content="{href(og_image)}">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/assets/css/site.css?v={CSS_V}">
 <script type="application/ld+json">
 {ld}
@@ -214,6 +210,7 @@ def page_shell(title, description, canonical, body, active, jsonld, og_image, og
 {body}
 </main>
 {footer()}
+<script src="/assets/js/site.js?v={CSS_V}" defer></script>
 </body>
 </html>
 """
@@ -225,7 +222,11 @@ def render_blocks(sections):
     for b in sections:
         t = b["type"]
         if t == "h2":
-            out.append(f'<h2 id="{esc_attr(b["id"])}">{esc(b["text"])}</h2>')
+            text = b["text"]
+            if text.startswith("Q. "):
+                out.append(f'<h2 id="{esc_attr(b["id"])}"><span class="q-mark" aria-hidden="true">Q</span><span class="sr-only">Q. </span>{esc(text[3:])}</h2>')
+            else:
+                out.append(f'<h2 id="{esc_attr(b["id"])}">{esc(text)}</h2>')
         elif t == "h3":
             out.append(f"<h3>{esc(b['text'])}</h3>")
         elif t == "p":
@@ -325,15 +326,25 @@ def cta_box(title, body):
 
 
 # ----------------------------------------------------------------- 카드
-def post_card(post):
+def stat_html(post, cls="card-stat"):
+    st = post.get("stat")
+    if not st:
+        return ""
+    return (f'<div class="{cls}"><span class="stat-num">{esc(st["value"])}<small>{esc(st["unit"])}</small></span>'
+            f'<span class="stat-label">{esc(st["label"])}</span></div>')
+
+
+def post_card(post, featured=False):
     cat = CAT_BY_SLUG[post["category"]]
+    cls = "post-card is-featured" if featured else "post-card"
     return f"""
-<article class="post-card">
+<article class="{cls}" data-cat="{cat['slug']}">
   <a class="post-card-link" href="/posts/{post['slug']}/">
     <span class="badge">{esc(cat['name'])}</span>
     <h3>{esc(post['card_title'])}</h3>
     <p>{esc(post['description'])}</p>
-    <span class="card-meta">기준일 {SITE['updated']} · 약 {reading_minutes(post)}분</span>
+    {stat_html(post)}
+    <span class="card-meta"><span>기준일 {SITE['updated']}</span><span>약 {reading_minutes(post)}분</span><span class="card-go" aria-hidden="true">읽기 →</span></span>
   </a>
 </article>
 """
@@ -343,11 +354,11 @@ def category_card(cat):
     posts = [p for p in POSTS if p["category"] == cat["slug"]]
     count = f"글 {len(posts)}편" if posts else "준비 중"
     return f"""
-<a class="cat-card" href="/category/{cat['slug']}/">
+<a class="cat-card" data-cat="{cat['slug']}" href="/category/{cat['slug']}/">
   <span class="cat-card-count">{count}</span>
   <h3>{esc(cat['name'])}</h3>
   <p>{esc(cat['desc'])}</p>
-  <span class="cat-card-more">글 보기 →</span>
+  <span class="cat-card-more">{'글 보기' if posts else '준비 중인 주제 보기'} →</span>
 </a>
 """
 
@@ -357,15 +368,22 @@ def build_home():
     latest = sorted(POSTS, key=lambda p: p["updated"] if p.get("updated") else "", reverse=True)[:3]
     body = f"""
 <section class="hero">
-  <div class="wrap hero-inner">
-    <p class="eyebrow">전주 상권 · 부동산 데이터 아카이브</p>
-    <h1>전주의 상권과 부동산 실무를,<br class="br-wide"> 기준으로 읽습니다.</h1>
-    <p class="hero-lead">공표 통계와 현장에서 확인한 조건을 함께 놓고, 계약 전에 판단해야 할 기준을 정리합니다. 글마다 기준일과 출처를 밝히고, 의뢰인의 이름과 정확한 지번은 쓰지 않습니다.</p>
-    <p class="hero-meta">기준일 {SITE['updated']} · {esc(SITE['office'])} {esc(SITE['author'])} {esc(SITE['author_title'])}</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="#latest">최신 리포트 보기</a>
-      <a class="btn btn-outline" href="/about.html">데이터랩 소개</a>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">JEONJU · 상권 · 임대차 · 인허가</p>
+      <h1>전주의 상권과 부동산 실무를,<br class="br-wide"> <em>기준</em>으로 읽습니다.</h1>
+      <p class="hero-lead">공표 통계와 현장에서 확인한 조건을 함께 놓고, 계약 전에 판단해야 할 기준을 정리합니다. 글마다 기준일과 출처를 밝히고, 의뢰인의 이름과 정확한 지번은 쓰지 않습니다.</p>
+      <div class="hero-actions">
+        <a class="btn btn-light" href="#latest">최신 리포트 보기</a>
+        <a class="btn btn-ghost" href="/about.html">데이터랩 소개</a>
+      </div>
+      <p class="hero-meta">기준일 {SITE['updated']} · {esc(SITE['author'])} {esc(SITE['author_title'])} · <span class="nowrap">등록번호 {esc(SITE['reg_no'])}</span></p>
     </div>
+    <aside class="hero-board" aria-label="이번 기준일 주요 수치">
+      <div class="board-head"><span>KEY NUMBERS</span><span>기준일 {SITE['updated']}</span></div>
+      {''.join(f'<a class="board-row" href="/posts/{p["slug"]}/">{stat_html(p, "board-stat")}<span class="board-cat">{esc(CAT_BY_SLUG[p["category"]]["name"])} →</span></a>' for p in latest if p.get("stat"))}
+      <p class="board-foot">수치는 각 글의 출처 원문 기준입니다.</p>
+    </aside>
   </div>
 </section>
 
@@ -383,8 +401,8 @@ def build_home():
       <h2>최신 리포트</h2>
       <p>기준일 {SITE['updated']} · 글 {len(POSTS)}편</p>
     </div>
-    <div class="post-grid">
-      {''.join(post_card(p) for p in latest)}
+    <div class="post-grid post-grid-home">
+      {''.join(post_card(p, featured=(i == 0)) for i, p in enumerate(latest))}
     </div>
   </div>
 </section>
@@ -459,13 +477,18 @@ def build_post(post):
     summary_items = "".join(f"<li>{esc(s)}</li>" for s in post["summary"])
     related = [POST_BY_SLUG[s] for s in post.get("related", []) if s in POST_BY_SLUG]
     related_html = "".join(post_card(p) for p in related)
+    toc_items = "".join(
+        f'<li><a href="#{esc_attr(b["id"])}">{esc(b["text"][3:] if b["text"].startswith("Q. ") else b["text"])}</a></li>'
+        for b in post["sections"] if b["type"] == "h2"
+    )
     body = f"""
-<article class="article">
-  <div class="wrap article-wrap">
-    <nav class="breadcrumb" aria-label="현재 위치">
-      <a href="/">홈</a><span>/</span><a href="/category/{cat['slug']}/">{esc(cat['name'])}</a>
-    </nav>
-    <header class="article-head">
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<article class="article" data-cat="{cat['slug']}">
+  <header class="article-hero">
+    <div class="wrap article-hero-inner">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <a href="/">홈</a><span>/</span><a href="/category/{cat['slug']}/">{esc(cat['name'])}</a>
+      </nav>
       <span class="badge">{esc(cat['name'])}</span>
       <h1>{esc(post['title'])}</h1>
       <p class="article-meta">
@@ -475,9 +498,22 @@ def build_post(post):
         <span class="dot">·</span>
         <span>약 {mins}분</span>
       </p>
-    </header>
+      {stat_html(post, "hero-stat")}
+    </div>
+  </header>
+  <div class="wrap article-layout">
+  <aside class="toc" aria-label="목차">
+    <p class="toc-title">이 글의 목차</p>
+    <ol>
+      <li><a href="#summary">핵심 요약</a></li>
+      {toc_items}
+      <li><a href="#faq">자주 묻는 질문</a></li>
+      <li><a href="#sources">출처와 기준</a></li>
+    </ol>
+  </aside>
+  <div class="article-wrap">
 
-    <section class="summary" aria-label="핵심 요약">
+    <section class="summary" id="summary" aria-label="핵심 요약">
       <p class="summary-title">핵심 요약 <span>30초 브리핑</span></p>
       <ul>{summary_items}</ul>
     </section>
@@ -486,12 +522,12 @@ def build_post(post):
       {render_blocks(post['sections'])}
     </div>
 
-    <section class="faq" aria-label="자주 묻는 질문">
+    <section class="faq" id="faq" aria-label="자주 묻는 질문">
       <h2>자주 묻는 질문</h2>
       {render_faq(post['faq'])}
     </section>
 
-    <section class="sources" aria-label="출처">
+    <section class="sources" id="sources" aria-label="출처">
       <h2>출처와 기준</h2>
       <ul>{render_sources(post['sources'])}</ul>
       <p class="sources-note">링크는 작성 기준일 현재 공개된 원문입니다. 법령과 통계는 개정될 수 있으므로, 실제 계약·신고 전에는 관할 기관과 최신 원문을 확인하세요.</p>
@@ -505,6 +541,7 @@ def build_post(post):
     </section>
 
     <p class="article-disclaimer">이 글은 작성 기준일의 공개 자료와 현장 확인을 바탕으로 한 일반 정보이며, 특정 거래나 사안에 대한 법률·세무·인허가 자문이 아닙니다. 의뢰인의 실명과 정확한 지번은 사용하지 않았습니다.</p>
+  </div>
   </div>
 </article>
 """
@@ -578,7 +615,7 @@ def build_category(cat):
 </div>
 """
     body = f"""
-<section class="page-head">
+<section class="page-head" data-cat="{cat['slug']}">
   <div class="wrap">
     <nav class="breadcrumb" aria-label="현재 위치"><a href="/">홈</a><span>/</span><span>{esc(cat['name'])}</span></nav>
     <h1>{esc(cat['name'])}</h1>
@@ -586,7 +623,7 @@ def build_category(cat):
     <p class="page-meta">기준일 {SITE['updated']} · 글 {len(posts)}편</p>
   </div>
 </section>
-<section class="section">
+<section class="section" data-cat="{cat['slug']}">
   <div class="wrap">
     {listing}
   </div>

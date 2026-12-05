@@ -21,10 +21,9 @@
 <meta name="twitter:description" content="상권별 임대료·공실률·유동 구조를 공개 통계와 현장 확인으로 비교합니다. 전주 상권의 임대료와 공실률을 공식 통계로 확인하고, 그 숫자가 개별 점포에서 어떻게 달라지는지 현장 기준으로 풀어 씁니다.">
 <meta name="twitter:image" content="https://tokyocoperation-sketch.github.io/assets/og/default.png">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=15fb5a">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/site.css?v=b9c732">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -57,25 +56,20 @@
 <a class="skip-link" href="#main">본문 바로가기</a>
 
 <header class="site-header">
-  <div class="topbar">
-    <div class="wrap topbar-inner">
-      <a class="brand" href="/">
-        <span class="brand-name">브라더부동산 데이터랩</span>
-        <span class="brand-en">DATA LAB</span>
-      </a>
-      <span class="topbar-note">전주 상권 · 부동산 실무 아카이브</span>
-    </div>
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="브라더부동산 데이터랩 홈">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-text"><span class="brand-name">브라더부동산 <b>데이터랩</b></span><span class="brand-en">JEONJU REAL ESTATE DATA LAB</span></span>
+    </a>
+    <nav class="catnav" aria-label="카테고리">
+      <div class="catnav-inner"><a href="/">전체</a><a href="/category/market/" class="is-active" aria-current="page">전주 상권 리포트</a><a href="/category/practice/">창업·임대차 실무</a><a href="/category/permit/">인허가·세무·금융</a><a href="/category/housing/">내 집 마련·주거 기준</a><a href="/about.html">소개</a></div>
+    </nav>
   </div>
-  <nav class="catnav" aria-label="카테고리">
-    <div class="wrap catnav-inner">
-      <a href="/">전체</a><a href="/category/market/" class="is-active" aria-current="page">전주 상권 리포트</a><a href="/category/practice/">창업·임대차 실무</a><a href="/category/permit/">인허가·세무·금융</a><a href="/category/housing/">내 집 마련·주거 기준</a><a href="/about.html">소개</a>
-    </div>
-  </nav>
 </header>
 
 <main id="main">
 
-<section class="page-head">
+<section class="page-head" data-cat="market">
   <div class="wrap">
     <nav class="breadcrumb" aria-label="현재 위치"><a href="/">홈</a><span>/</span><span>전주 상권 리포트</span></nav>
     <h1>전주 상권 리포트</h1>
@@ -83,15 +77,16 @@
     <p class="page-meta">기준일 2026-12-05 · 글 1편</p>
   </div>
 </section>
-<section class="section">
+<section class="section" data-cat="market">
   <div class="wrap">
     <div class="post-grid">
-<article class="post-card">
+<article class="post-card" data-cat="market">
   <a class="post-card-link" href="/posts/jeonju-1f-retail-rent-comparison/">
     <span class="badge">전주 상권 리포트</span>
     <h3>전주 핵심 상권 1층 소형 상가, 보증금·월세·입지 구조 비교</h3>
     <p>2026년 3분기 공식 통계로 본 전주 1층 소형 상가 임대료와, 객리단길·전북대·신시가지의 계약 구조 차이. 보증금·월세가 갈리는 이유와 계약 전 확인 8가지를 정리했습니다.</p>
-    <span class="card-meta">기준일 2026-12-05 · 약 8분</span>
+    <div class="card-stat"><span class="stat-num">1만 800<small>원/㎡</small></span><span class="stat-label">전북 소규모 상가 1층 월 환산 임대료 (2026년 3분기)</span></div>
+    <span class="card-meta"><span>기준일 2026-12-05</span><span>약 8분</span><span class="card-go" aria-hidden="true">읽기 →</span></span>
   </a>
 </article>
 </div>
@@ -119,7 +114,7 @@
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="footer-col footer-about">
-      <a class="footer-brand" href="/">브라더부동산 데이터랩</a>
+      <a class="footer-brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>브라더부동산 데이터랩</a>
       <p>전주 상권과 부동산 실무를 공개 통계와 현장 확인으로 정리합니다. 매물 소개는 네이버 블로그에서, 기준과 데이터는 이곳에서 다룹니다.</p>
     </div>
     <div class="footer-col footer-info">
@@ -143,5 +138,6 @@
   </div>
 </footer>
 
+<script src="/assets/js/site.js?v=b9c732" defer></script>
 </body>
 </html>

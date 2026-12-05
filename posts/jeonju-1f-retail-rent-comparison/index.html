@@ -21,10 +21,9 @@
 <meta name="twitter:description" content="2026년 3분기 공식 통계로 본 전주 1층 소형 상가 임대료와, 객리단길·전북대·신시가지의 계약 구조 차이. 보증금·월세가 갈리는 이유와 계약 전 확인 8가지를 정리했습니다.">
 <meta name="twitter:image" content="https://tokyocoperation-sketch.github.io/assets/og/jeonju-1f-retail-rent-comparison.png">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=15fb5a">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/site.css?v=b9c732">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -133,30 +132,26 @@
 <a class="skip-link" href="#main">본문 바로가기</a>
 
 <header class="site-header">
-  <div class="topbar">
-    <div class="wrap topbar-inner">
-      <a class="brand" href="/">
-        <span class="brand-name">브라더부동산 데이터랩</span>
-        <span class="brand-en">DATA LAB</span>
-      </a>
-      <span class="topbar-note">전주 상권 · 부동산 실무 아카이브</span>
-    </div>
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="브라더부동산 데이터랩 홈">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-text"><span class="brand-name">브라더부동산 <b>데이터랩</b></span><span class="brand-en">JEONJU REAL ESTATE DATA LAB</span></span>
+    </a>
+    <nav class="catnav" aria-label="카테고리">
+      <div class="catnav-inner"><a href="/">전체</a><a href="/category/market/" class="is-active" aria-current="page">전주 상권 리포트</a><a href="/category/practice/">창업·임대차 실무</a><a href="/category/permit/">인허가·세무·금융</a><a href="/category/housing/">내 집 마련·주거 기준</a><a href="/about.html">소개</a></div>
+    </nav>
   </div>
-  <nav class="catnav" aria-label="카테고리">
-    <div class="wrap catnav-inner">
-      <a href="/">전체</a><a href="/category/market/" class="is-active" aria-current="page">전주 상권 리포트</a><a href="/category/practice/">창업·임대차 실무</a><a href="/category/permit/">인허가·세무·금융</a><a href="/category/housing/">내 집 마련·주거 기준</a><a href="/about.html">소개</a>
-    </div>
-  </nav>
 </header>
 
 <main id="main">
 
-<article class="article">
-  <div class="wrap article-wrap">
-    <nav class="breadcrumb" aria-label="현재 위치">
-      <a href="/">홈</a><span>/</span><a href="/category/market/">전주 상권 리포트</a>
-    </nav>
-    <header class="article-head">
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<article class="article" data-cat="market">
+  <header class="article-hero">
+    <div class="wrap article-hero-inner">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <a href="/">홈</a><span>/</span><a href="/category/market/">전주 상권 리포트</a>
+      </nav>
       <span class="badge">전주 상권 리포트</span>
       <h1>전주 핵심 상권 1층 소형 상가, 보증금·월세·입지 구조 비교 (객리단길·전북대·신시가지)</h1>
       <p class="article-meta">
@@ -166,41 +161,54 @@
         <span class="dot">·</span>
         <span>약 8분</span>
       </p>
-    </header>
+      <div class="hero-stat"><span class="stat-num">1만 800<small>원/㎡</small></span><span class="stat-label">전북 소규모 상가 1층 월 환산 임대료 (2026년 3분기)</span></div>
+    </div>
+  </header>
+  <div class="wrap article-layout">
+  <aside class="toc" aria-label="목차">
+    <p class="toc-title">이 글의 목차</p>
+    <ol>
+      <li><a href="#summary">핵심 요약</a></li>
+      <li><a href="#rent-level">전주 1층 소형 상가 임대료는 어느 정도인가?</a></li><li><a href="#three-areas">객리단길·전북대·신시가지는 무엇이 다른가?</a></li><li><a href="#price-gap">같은 10평인데 보증금·월세가 왜 몇 배씩 차이 나나?</a></li><li><a href="#premium">권리금은 어느 정도 오가나?</a></li><li><a href="#checklist">계약 전 무엇을 확인해야 하나?</a></li>
+      <li><a href="#faq">자주 묻는 질문</a></li>
+      <li><a href="#sources">출처와 기준</a></li>
+    </ol>
+  </aside>
+  <div class="article-wrap">
 
-    <section class="summary" aria-label="핵심 요약">
+    <section class="summary" id="summary" aria-label="핵심 요약">
       <p class="summary-title">핵심 요약 <span>30초 브리핑</span></p>
       <ul><li>2026년 3분기 전북 소규모 상가 1층 환산 임대료는 ㎡당 월 1만 800원. 10평이면 월 36만 원 수준으로, 전국 평균의 절반 남짓입니다.</li><li>같은 전주에서도 한옥마을 소규모 1층은 평당 13.1만 원, 송천동·전주동부는 4만 원대로 권역 차이가 3배 이상 납니다.</li><li>객리단길은 관광·외식, 전북대는 회전 수요, 신시가지는 목적 수요. 임대료보다 계약 구조(권리금·관리비·주차)가 먼저 다릅니다.</li><li>1층 소형 점포는 면적보다 입면 길이·급배수·전력·용도가 조건을 좌우합니다. 계약 전 확인 8가지를 서류로 남기세요.</li></ul>
     </section>
 
     <div class="article-body">
-      <h2 id="rent-level">Q. 전주 1층 소형 상가 임대료는 어느 정도인가?</h2>
+      <h2 id="rent-level"><span class="q-mark" aria-hidden="true">Q</span><span class="sr-only">Q. </span>전주 1층 소형 상가 임대료는 어느 정도인가?</h2>
 <div class="answer"><span class="answer-label">한 줄 결론</span><p>공식 통계로 보면 전북 소규모 상가 1층의 환산 임대료는 ㎡당 월 1만 800원, 10평(약 33㎡)으로 환산하면 월 36만 원 수준입니다. 전국 평균(㎡당 2만 700원)의 절반 남짓이고, 같은 전주 안에서도 권역에 따라 3배 이상 벌어집니다.</p></div>
 <p>한국부동산원 「상업용부동산 임대동향조사」는 전국 상권을 표본 조사해 ㎡당 월 임대료를 분기마다 공표합니다. 이 값은 보증금을 전환율로 월세에 더한 <strong>환산 임대료</strong>이고, 관리비와 부가세는 빠져 있습니다. 그래서 표의 숫자보다 실제 월세가 낮게 보이는 것이 정상입니다.</p>
 <figure class="table-block table-stack table-headrow"><figcaption>전주 권역별 1층 환산 임대료 (2026년 3분기)</figcaption><div class="table-scroll"><table class="multi"><thead><tr><th scope="col">권역(통계 상권)</th><th scope="col">중대형 1층 평당</th><th scope="col">소규모 1층 평당</th><th scope="col">1층 공실률</th></tr></thead><tbody><tr><td data-label="권역(통계 상권)">전주한옥마을</td><td data-label="중대형 1층 평당">5.5만 원</td><td data-label="소규모 1층 평당">13.1만 원</td><td data-label="1층 공실률">12.5%</td></tr><tr><td data-label="권역(통계 상권)">전주서부신시가지</td><td data-label="중대형 1층 평당">5.4만 원</td><td data-label="소규모 1층 평당">–</td><td data-label="1층 공실률">8.7%</td></tr><tr><td data-label="권역(통계 상권)">송천동</td><td data-label="중대형 1층 평당">5.9만 원</td><td data-label="소규모 1층 평당">4.2만 원</td><td data-label="1층 공실률">5.8%</td></tr><tr><td data-label="권역(통계 상권)">전주동부</td><td data-label="중대형 1층 평당">6.2만 원</td><td data-label="소규모 1층 평당">4.3만 원</td><td data-label="1층 공실률">10.0%</td></tr><tr><td data-label="권역(통계 상권)">전주서부</td><td data-label="중대형 1층 평당">4.3만 원</td><td data-label="소규모 1층 평당">4.5만 원</td><td data-label="1층 공실률">2.2%</td></tr></tbody></table></div><p class="table-note">자료: 한국부동산원 「상업용부동산 임대동향조사」 2026년 3분기(2026.10.29. 공표). 1층·월 기준, 보증금 환산 포함, 관리비·부가세 별도. 평당 = ㎡당 × 3.3058. ‘–’는 해당 유형 표본 없음.</p></figure>
 <p>표를 그대로 읽으면 한옥마을의 소규모 1층이 평당 13.1만 원으로 가장 높고, 송천동·전주동부의 소규모 1층은 4만 원대입니다. 다만 한옥마을 소규모 표본은 1층 한옥 점포에 치우쳐 있어, 이 숫자를 ‘한옥마을 전체 시세’로 일반화하면 안 됩니다. 표본이 몇 동 되지 않는 상권은 분기마다 값이 흔들립니다.</p>
 <aside class="note"><span class="note-label">참고</span><p><strong>통계 상권은 골목과 1:1로 맞지 않습니다.</strong> 한국부동산원의 상권 구획은 시 전체를 몇 개 권역으로 묶은 표본 단위입니다. 객리단길·전북대 구정문 같은 개별 골목은 위 권역에 근사하게 대응할 뿐이므로, 공식 지표는 방향을 보는 기준으로만 쓰고 실제 조건은 현장에서 확인해야 합니다.</p></aside>
-<h2 id="three-areas">Q. 객리단길·전북대·신시가지는 무엇이 다른가?</h2>
+<h2 id="three-areas"><span class="q-mark" aria-hidden="true">Q</span><span class="sr-only">Q. </span>객리단길·전북대·신시가지는 무엇이 다른가?</h2>
 <div class="answer"><span class="answer-label">한 줄 결론</span><p>세 곳은 임대료가 아니라 ‘누가, 언제, 무엇 때문에 오는지’가 다릅니다. 객리단길은 관광·외식, 전북대는 학생·1인 가구의 회전 수요, 신시가지는 생활·교육·의료 배후의 목적 수요입니다. 그래서 같은 10평이라도 계약서에 적히는 조건이 달라집니다.</p></div>
 <figure class="table-block table-stack table-headrow"><figcaption>세 상권의 계약 구조 비교</figcaption><div class="table-scroll"><table class="multi"><thead><tr><th scope="col">상권</th><th scope="col">주 수요</th><th scope="col">1층 소형의 승부처</th><th scope="col">계약 구조 관행</th><th scope="col">먼저 볼 리스크</th></tr></thead><tbody><tr><td data-label="상권">객리단길·구도심</td><td data-label="주 수요">관광·외식, 주말 유동</td><td data-label="1층 소형의 승부처">골목에서 보이는 입면, 간판·개방감</td><td data-label="계약 구조 관행">권리금 비중이 높고 시설·집기 포함 협상이 많음</td><td data-label="먼저 볼 리스크">주차·소방 진입, 평일과 주말의 매출 편차</td></tr><tr><td data-label="상권">전북대 생활권</td><td data-label="주 수요">학생·1인 가구, 배달·테이크아웃</td><td data-label="1층 소형의 승부처">회전율, 낮은 객단가, 배달 동선</td><td data-label="계약 구조 관행">보증금은 낮게, 월세 비중은 높게 형성되는 편</td><td data-label="먼저 볼 리스크">방학·휴업기 매출, 소음·위생 민원</td></tr><tr><td data-label="상권">서부신시가지</td><td data-label="주 수요">가족·직장·병원 배후</td><td data-label="1층 소형의 승부처">주차와 접근성, 층·면적 활용도</td><td data-label="계약 구조 관행">보증금·관리비 비중이 높고 권리금은 상대적으로 낮음</td><td data-label="먼저 볼 리스크">관리비·주차 부담, 대형 임차인과의 경쟁</td></tr></tbody></table></div><p class="table-note">브라더부동산이 2026년 하반기 현장에서 확인한 상권 구조를 정리한 것으로, 공표 통계가 아닙니다. 개별 점포의 조건은 건물·층·업종에 따라 달라집니다.</p></figure>
 <p>이 차이는 계약서에 그대로 나타납니다. 객리단길·구도심은 시설과 영업권이 계약의 중심이라 권리금 범위를 특정하는 조항이 중요합니다. 전북대 생활권은 짧은 회전과 방학 리스크를 감당할 수 있게 보증금과 월세를 배분하는 것이 핵심이고, 신시가지는 관리비와 주차, 건물주가 선호하는 업종이 조건을 좌우합니다.</p>
 <p>같은 권역 안에서도 큰길과 골목, 코너와 중간 입지의 차이가 큽니다. 통계표 한 줄로 점포를 고르지 말고, 후보 세 곳의 조건을 같은 항목으로 나란히 놓고 비교하는 편이 빠릅니다.</p>
-<h2 id="price-gap">Q. 같은 10평인데 보증금·월세가 왜 몇 배씩 차이 나나?</h2>
+<h2 id="price-gap"><span class="q-mark" aria-hidden="true">Q</span><span class="sr-only">Q. </span>같은 10평인데 보증금·월세가 왜 몇 배씩 차이 나나?</h2>
 <div class="answer"><span class="answer-label">한 줄 결론</span><p>보증금과 월세는 면적으로 정해지지 않습니다. 1층 입면 길이, 코너 여부, 층고, 급배수·환기, 계약전력, 주차 가능 대수, 건축물 용도, 권리금 포함 범위가 가격을 만듭니다.</p></div>
 <p>특히 10평 이하 소형 점포는 면적이 작을수록 1m 입면의 가치가 커집니다. 입면이 3m인 점포와 6m인 점포는 진열 면적과 간판 노출이 다르고, 임차 수요도 다릅니다. 임대인이 같은 평수에 다른 월세를 부르는 이유가 여기에 있습니다.</p>
 <figure class="table-block table-stack table-headrow"><figcaption>임대 조건을 흔드는 요소</figcaption><div class="table-scroll"><table class="multi"><thead><tr><th scope="col">조건</th><th scope="col">임대 조건에 미치는 영향</th><th scope="col">계약 전 확인 방법</th></tr></thead><tbody><tr><td data-label="조건">1층 입면 길이</td><td data-label="임대 조건에 미치는 영향">간판·개방감·진열 면적 → 월세 상승 요인</td><td data-label="계약 전 확인 방법">도면 실측, 현장에서 직접 측정</td></tr><tr><td data-label="조건">코너 여부</td><td data-label="임대 조건에 미치는 영향">두 면 노출로 유동 흡수력 상승, 협상력에 직접 영향</td><td data-label="계약 전 확인 방법">지적도와 현장 동선 대조</td></tr><tr><td data-label="조건">급배수·환기</td><td data-label="임대 조건에 미치는 영향">가능한 업종의 범위를 결정. 없으면 임차 수요가 급감</td><td data-label="계약 전 확인 방법">기존 배관·덕트 경로, 관리규약 확인</td></tr><tr><td data-label="조건">계약전력</td><td data-label="임대 조건에 미치는 영향">조리·냉동 설비 사용 가능 여부</td><td data-label="계약 전 확인 방법">한전 계약전력 확인, 증설 비용 견적</td></tr><tr><td data-label="조건">주차</td><td data-label="임대 조건에 미치는 영향">상가 앞 정차·하역 가능 여부</td><td data-label="계약 전 확인 방법">구청 주차단속 구역, 건물 주차 대수</td></tr><tr><td data-label="조건">건축물 용도</td><td data-label="임대 조건에 미치는 영향">휴게음식점·제과점 등 인허가 가능 여부</td><td data-label="계약 전 확인 방법">건축물대장 용도, 구청 위생과 사전 확인</td></tr></tbody></table></div><p class="table-note">정성적 판단 기준입니다. 실제 가격은 임대인·임차인의 협상과 시점에 따라 달라집니다.</p></figure>
 <p>월세 협상에서 자주 놓치는 것이 관리비입니다. 냉난방·공용전기·수도·청소·경비가 포함인지 별도인지에 따라 10평 점포의 월 고정비가 수십만 원 차이 납니다. 계약서에 관리비 항목과 부과 방식을 항목별로 적어 두어야 나중에 다툼이 없습니다.</p>
-<h2 id="premium">Q. 권리금은 어느 정도 오가나?</h2>
+<h2 id="premium"><span class="q-mark" aria-hidden="true">Q</span><span class="sr-only">Q. </span>권리금은 어느 정도 오가나?</h2>
 <div class="answer"><span class="answer-label">한 줄 결론</span><p>권리금은 공공 시세가 없습니다. 2025년 중소벤처기업부 실태조사에서 임차인의 13.9%가 권리금을 냈고, 낸 사람의 평균은 2,134만 원이었습니다. 전주는 표본이 적어 시세표보다 ‘무엇이 포함되는지’를 먼저 확정하는 편이 현실적입니다.</p></div>
 <p>같은 조사에서 권리금을 받은 적이 있다는 임차인은 3.8%, 받지 못한 이유 1위는 ‘임대인의 과도한 임대료 인상으로 신규 임차인을 구하지 못해서’(34.2%)였습니다. 권리금은 내가 잘 운영한다고 회수되는 돈이 아니라는 뜻입니다. 계약 전에 임대인의 동의와 조건을 서면으로 남겨야 하는 이유입니다.</p>
 <figure class="table-block table-stack table-headrow"><figcaption>권리금에 들어가는 것과 확인 방법</figcaption><div class="table-scroll"><table class="multi"><thead><tr><th scope="col">구성</th><th scope="col">확인할 것</th><th scope="col">문서화 방법</th></tr></thead><tbody><tr><td data-label="구성">시설·집기</td><td data-label="확인할 것">에어컨·주방기기·인테리어의 취득연도와 잔존가치</td><td data-label="문서화 방법">목록·사진·영수증을 계약서에 첨부</td></tr><tr><td data-label="구성">영업권·단골</td><td data-label="확인할 것">최근 3~6개월 매출, 리뷰·재방문율</td><td data-label="문서화 방법">매출자료 열람, 확인서 징구</td></tr><tr><td data-label="구성">거래처·노하우</td><td data-label="확인할 것">공급계약·가맹계약 승계 가능 여부</td><td data-label="문서화 방법">승계 동의서 또는 계약서 사본</td></tr><tr><td data-label="구성">보증금·월세 승계</td><td data-label="확인할 것">임대인의 동의와 조건 동일성</td><td data-label="문서화 방법">임대인 동의서, 신규 임대차계약서</td></tr></tbody></table></div><p class="table-note">권리금 계약의 당사자는 임차인과 신규 임차인입니다. 임대인은 회수기회를 방해하지 않을 의무를 지므로(상가건물 임대차보호법 제10조의4), 임대인 동의를 먼저 받아 두는 것이 순서입니다.</p></figure>
-<h2 id="checklist">Q. 계약 전 무엇을 확인해야 하나?</h2>
+<h2 id="checklist"><span class="q-mark" aria-hidden="true">Q</span><span class="sr-only">Q. </span>계약 전 무엇을 확인해야 하나?</h2>
 <div class="answer"><span class="answer-label">한 줄 결론</span><p>건축물대장 용도와 실제 업종이 맞는지, 위반건축물 표시가 없는지, 급배수·전력·주차·소방이 업종을 감당하는지, 권리금 포함 범위가 문서로 특정됐는지. 이 네 가지가 순서대로 확인되어야 합니다.</p></div>
 <div class="checklist"><p class="checklist-title">1층 소형 상가 계약 전 확인 8</p><ul><li>건축물대장 용도(제1·2종 근린생활시설, 판매시설)와 실제 영업 업종의 일치</li><li>위반건축물 표시, 이행강제금, 불법 증축 여부</li><li>급배수·환기·계약전력이 업종 설비를 감당하는지</li><li>주차 대수와 상가 앞 정차·하역 가능 여부(단속 구역 포함)</li><li>소방시설(소화기·감지기·비상구)과 점검 이력</li><li>권리금 포함 범위(시설·집기·영업권)와 잔존가치</li><li>임대인의 양도·전대 동의, 임대차 승계 조건과 특약</li><li>관리비 항목과 부과 방식, 원상회복 범위</li></ul></div>
 <p>이 여덟 가지는 계약서 서명 전에 서류로 남겨야 합니다. 말로 확인한 조건은 잔금 직전에 뒤집히기 쉽고, 그때는 이미 인테리어와 영업 준비가 진행된 뒤입니다.</p>
     </div>
 
-    <section class="faq" aria-label="자주 묻는 질문">
+    <section class="faq" id="faq" aria-label="자주 묻는 질문">
       <h2>자주 묻는 질문</h2>
       <details class="faq-item"><summary>보증금을 높이면 월세를 낮출 수 있나요?</summary><div class="faq-answer"><p>협상의 영역입니다. 다만 상가임대차법의 환산보증금(전주는 3억 7천만 원 이하)을 넘기면 우선변제권 등 일부 보호가 빠지므로, 보증금을 올릴 때는 보호 범위가 달라지는지 함께 계산해야 합니다.</p></div></details>
 <details class="faq-item"><summary>1층 소형 상가도 임대료 5% 인상 제한이 적용되나요?</summary><div class="faq-answer"><p>환산보증금 기준 이하 임대차는 연 5% 범위에서 증액 청구가 제한됩니다(상가건물 임대차보호법 제11조, 같은 법 시행령 제4조). 기준을 넘는 임대차는 당사자 합의로 정합니다.</p></div></details>
@@ -208,7 +216,7 @@
 <details class="faq-item"><summary>공실률이 높은 상권은 피해야 하나요?</summary><div class="faq-answer"><p>공실률은 협상력의 지표입니다. 높다고 무조건 나쁘고 낮다고 무조건 좋은 것은 아닙니다. 유동 인구의 성격과 내 업종의 생존 조건을 먼저 맞춰 보세요.</p></div></details>
     </section>
 
-    <section class="sources" aria-label="출처">
+    <section class="sources" id="sources" aria-label="출처">
       <h2>출처와 기준</h2>
       <ul><li><a href="https://www.reb.or.kr/reb/cm/cntnts/cntntsView.do?cntntsId=1049&mi=10335" rel="nofollow noopener" target="_blank">한국부동산원 「상업용부동산 임대동향조사」 2026년 3분기</a> <span class="src-note">전북·전주 상권 1층 환산 임대료, 공실률</span></li>
 <li><a href="https://kosis.kr/statHtml/statHtml.do?orgId=408&tblId=DT_40801_N2203_07" rel="nofollow noopener" target="_blank">국가통계포털(KOSIS) 상업용부동산 임대동향조사 원자료</a> <span class="src-note">분기별 지역·상권별 임대료</span></li>
@@ -236,27 +244,30 @@
     <section class="related" aria-label="관련 글">
       <h2>관련 글</h2>
       <div class="post-grid post-grid-2">
-<article class="post-card">
+<article class="post-card" data-cat="permit">
   <a class="post-card-link" href="/posts/jeonju-lodging-permit-checklist/">
     <span class="badge">인허가·세무·금융</span>
     <h3>근린생활시설 숙박업·한옥체험업, 용도변경 인허가 체크리스트</h3>
     <p>게스트하우스와 한옥체험은 같은 숙박이 아닙니다. 공중위생법 숙박업 신고와 관광진흥법 등록의 차이, 근린생활시설 용도변경 순서, 한옥체험업 12개 등록기준, 2026~2027년 달라지는 조항을 정리했습니다.</p>
-    <span class="card-meta">기준일 2026-12-05 · 약 9분</span>
+    <div class="card-stat"><span class="stat-num">12<small>개</small></span><span class="stat-label">한옥체험업 등록 시 갖춰야 할 등록기준</span></div>
+    <span class="card-meta"><span>기준일 2026-12-05</span><span>약 9분</span><span class="card-go" aria-hidden="true">읽기 →</span></span>
   </a>
 </article>
 
-<article class="post-card">
+<article class="post-card" data-cat="practice">
   <a class="post-card-link" href="/posts/store-transfer-key-money-checklist/">
     <span class="badge">창업·임대차 실무</span>
     <h3>상가 양도양수(권리금) 계약 전 필수 확인 7가지</h3>
     <p>권리금 계약에서 분쟁이 시작되는 지점은 금액이 아니라 범위입니다. 임대인 동의, 권리금 포함 항목, 임대차 승계, 원상회복까지 계약 전에 확인할 7가지와 근거 조문을 정리했습니다.</p>
-    <span class="card-meta">기준일 2026-12-05 · 약 6분</span>
+    <div class="card-stat"><span class="stat-num">3.8<small>%</small></span><span class="stat-label">권리금을 받은 적이 있다는 임차인 비율 (2025년 실태조사)</span></div>
+    <span class="card-meta"><span>기준일 2026-12-05</span><span>약 6분</span><span class="card-go" aria-hidden="true">읽기 →</span></span>
   </a>
 </article>
 </div>
     </section>
 
     <p class="article-disclaimer">이 글은 작성 기준일의 공개 자료와 현장 확인을 바탕으로 한 일반 정보이며, 특정 거래나 사안에 대한 법률·세무·인허가 자문이 아닙니다. 의뢰인의 실명과 정확한 지번은 사용하지 않았습니다.</p>
+  </div>
   </div>
 </article>
 
@@ -265,7 +276,7 @@
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="footer-col footer-about">
-      <a class="footer-brand" href="/">브라더부동산 데이터랩</a>
+      <a class="footer-brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>브라더부동산 데이터랩</a>
       <p>전주 상권과 부동산 실무를 공개 통계와 현장 확인으로 정리합니다. 매물 소개는 네이버 블로그에서, 기준과 데이터는 이곳에서 다룹니다.</p>
     </div>
     <div class="footer-col footer-info">
@@ -289,5 +300,6 @@
   </div>
 </footer>
 
+<script src="/assets/js/site.js?v=b9c732" defer></script>
 </body>
 </html>
