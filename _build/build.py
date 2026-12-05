@@ -278,6 +278,17 @@ def render_blocks(sections):
                 f'<p class="steps-title">{esc(b["title"])}</p>'
                 f'<ol>{items}</ol></div>'
             )
+        elif t == "figure":
+            dims = ""
+            if b.get("w") and b.get("h"):
+                dims = f' width="{int(b["w"])}" height="{int(b["h"])}"'
+            alt = b.get("alt") or plain(b.get("caption", ""))
+            out.append(
+                '<figure class="post-figure">'
+                f'<img src="{href(b["src"])}" alt="{esc_attr(alt)}" loading="lazy" decoding="async"'
+                f'{dims} style="width:100%; height:auto;">'
+                f'<figcaption>{b.get("caption", "")}</figcaption></figure>'
+            )
         elif t == "list":
             items = "".join(f"<li>{i}</li>" for i in b["items"])
             out.append(f'<ul class="plain-list">{items}</ul>')

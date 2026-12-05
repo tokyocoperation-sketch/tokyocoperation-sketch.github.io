@@ -505,6 +505,23 @@ img { max-width: 100%; height: auto; }
 .table-scroll tbody tr:hover td { background: var(--soft); }
 .table-note, .article-body .table-note { margin: 8px 2px 0; font-size: 12.5px; color: var(--muted); line-height: 1.75; }
 
+/* 화면 캡처 · 도식 */
+.post-figure { margin: 6px 0 32px; }
+.post-figure img {
+  display: block; width: 100%; height: auto;
+  border: 1px solid var(--line); border-radius: var(--radius); background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+.post-figure figcaption {
+  position: relative; margin-top: 10px; padding-left: 12px;
+  font-size: 12.5px; color: var(--muted); line-height: 1.75;
+}
+.post-figure figcaption::before {
+  content: ""; position: absolute; left: 0; top: 5px; bottom: 5px;
+  width: 3px; border-radius: 2px; background: var(--accent); opacity: .5;
+}
+.post-figure figcaption strong { color: var(--navy); font-weight: 700; background: none; }
+
 .checklist {
   border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 26px; margin: 0 0 30px;
   background: #fff; box-shadow: var(--shadow-sm);
