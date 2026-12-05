@@ -1,0 +1,7 @@
+# Google AdSense 승인 후 아래 두 줄의 주석을 풀고, pub- 뒤에 발급받은 게시자 ID를 넣으세요.
+# (예: google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0)
+#
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+#
+# f08c47fec0942fa0 은 Google의 고정 인증 기관 ID이므로 그대로 두면 됩니다.
+# ads.txt 는 사이트 루트(https://tokyocoperation-sketch.github.io/ads.txt)에 있어야 합니다.
